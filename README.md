@@ -14,8 +14,8 @@ Aplicación web desacoplada para administrar una agenda de contactos personal:
 
 ## Enlaces
 
-- Front-End (GitHub Pages): `https://USUARIO.github.io/REPOSITORIO/`
-- Back-End (API): `https://CUENTA.alwaysdata.net/api`
+- Front-End (GitHub Pages): https://jaimealex2106.github.io/agenda-contactos/
+- Back-End (API en AlwaysData): https://agendajaime.alwaysdata.net/api
 
 ## Estructura del monorepo
 
@@ -64,7 +64,7 @@ npm run build    # genera dist/
 La URL del API **no está en el código**: se lee en tiempo de ejecución desde `./config.json`:
 
 ```json
-{ "API_URL": "https://CUENTA.alwaysdata.net/api" }
+{ "API_URL": "https://agendajaime.alwaysdata.net/api" }
 ```
 
 ### Publicación en GitHub Pages
