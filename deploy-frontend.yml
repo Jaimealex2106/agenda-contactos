@@ -1,0 +1,41 @@
+# Compila el Front-End (Vue 3 + Vite) y publica la carpeta dist en la rama gh-pages.
+# En GitHub: Settings > Pages > Source: "Deploy from a branch" > Branch: gh-pages / (root)
+#
+# Para la prueba de interoperabilidad basta con editar config.json directamente
+# en la rama gh-pages (no se recompila nada).
+name: Publicar Front-End en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', '.github/workflows/deploy-frontend.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Compilar
+        run: npm run build
+
+      - name: Publicar en gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./frontend/dist
+          publish_branch: gh-pages
